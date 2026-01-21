@@ -1,0 +1,69 @@
+<div class="form-container">
+
+  <h2 class="form-title">Add Transaction</h2>
+  <p class="form-subtitle">Record income or expense</p>
+
+  <form (ngSubmit)="save()">
+
+    <div class="form-group">
+      <label>Transaction Type</label>
+      <select [(ngModel)]="type" name="type" required>
+        <option value="">Select type</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Property</label>
+      <select [(ngModel)]="propertyId" name="propertyId" required>
+        <option [ngValue]="null">Select property</option>
+        <option [ngValue]="1">Earthy Escape</option>
+        <option [ngValue]="2">Millennium Farm House</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Amount (₹)</label>
+      <input
+        type="number"
+        [(ngModel)]="amount"
+        name="amount"
+        placeholder="Enter amount"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Date</label>
+      <input
+        type="date"
+        [(ngModel)]="date"
+        name="date"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <input
+        type="text"
+        [(ngModel)]="category"
+        name="category"
+        placeholder="Booking, Salary, Maintenance"
+        required
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="primary-btn">
+        Save Transaction
+      </button>
+
+      <button type="button" class="secondary-btn" routerLink="/">
+        Cancel
+      </button>
+    </div>
+
+  </form>
+</div>
